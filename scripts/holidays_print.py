@@ -11,13 +11,14 @@ from typing import Optional
 
 AUGSBURG = "augsburg"
 PROTESTANT = "protestant"
+FUN = "fun"
 
 # Namespace for stable event UIDs. Never change it: calendar apps would treat every event as new.
 UID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/skroczek/holidays")
 
 
 class GermanyWithAugsburg(Germany):
-    supported_categories = (CATHOLIC, PUBLIC, UNOFFICIAL, PROTESTANT, AUGSBURG)
+    supported_categories = (CATHOLIC, PUBLIC, UNOFFICIAL, PROTESTANT, AUGSBURG, FUN)
 
     def _add_unless_public(self, name: str, day: date) -> None:
         """Add a holiday unless it is already a public holiday in this state."""
@@ -69,6 +70,49 @@ class GermanyWithAugsburg(Germany):
         self._add_unless_public(
             tr("Buß- und Bettag"), nov_22 - timedelta(days=(nov_22.isoweekday() - 3) % 7)
         )
+
+    def _populate_fun_holidays(self):
+        """Nerd- und Scherztage."""
+        for month, day, name in (
+                (1, 1, tr("Unix-Geburtstag")),
+                (1, 21, tr("Internationaler Jogginghosentag")),
+                (1, 28, tr("Europäischer Datenschutztag")),
+                (2, 2, tr("Murmeltiertag")),
+                (2, 9, tr("Tag der Pizza")),
+                (3, 14, tr("Pi-Tag")),
+                (3, 31, tr("World Backup Day")),
+                (4, 4, tr("Tag des Fehlers 404")),
+                (4, 12, tr("Yuri's Night")),
+                (4, 26, tr("Alien-Tag")),
+                (5, 4, tr("Star-Wars-Tag")),
+                (5, 5, tr("Revenge of the Fifth")),
+                (5, 25, tr("Handtuchtag")),
+                (6, 28, tr("Tau-Tag")),
+                (7, 17, tr("Welt-Emoji-Tag")),
+                (7, 22, tr("Pi-Annäherungstag")),
+                (8, 8, tr("Weltkatzentag")),
+                (9, 19, tr("Sprich-wie-ein-Pirat-Tag")),
+                (9, 22, tr("Hobbit-Tag")),
+                (10, 21, tr("Zurück-in-die-Zukunft-Tag")),
+                (10, 23, tr("Tag des Mols")),
+                (10, 31, tr("Entwicklerweihnachten (OCT 31 = DEC 25)")),
+                (11, 19, tr("Welttoilettentag")),
+                (11, 23, tr("Fibonacci-Tag")),
+                (11, 30, tr("Computer Security Day")),
+        ):
+            self._add_holiday(name, date(self._year, month, day))
+
+        self._add_holiday_1st_thu_of_may(tr("Welt-Passwort-Tag"))
+        self._add_holiday_last_fri_of_jul(tr("Sysadmin-Day"))
+        self._add_holiday_2nd_tue_of_oct(tr("Ada-Lovelace-Tag"))
+
+        # 256. Tag des Jahres: 13. September, in Schaltjahren 12. September
+        self._add_holiday(tr("Tag des Programmierers"), date(self._year, 1, 1) + timedelta(days=255))
+
+        for month in range(1, 13):
+            day = date(self._year, month, 13)
+            if day.isoweekday() == 5:
+                self._add_holiday(tr("Freitag, der 13."), day)
 
     def _populate_subdiv_by_augsburg_holidays(self):
         if self._year >= 1650:

@@ -1,6 +1,6 @@
 # holidays
 
-Deutsche Feiertage als iCalendar-Abos (`.ics`): gesetzliche, katholische und inoffizielle Feiertage für alle 16 Bundesländer und bundesweit.
+Deutsche Feiertage als iCalendar-Abos (`.ics`): gesetzliche, katholische und inoffizielle Feiertage für alle 16 Bundesländer und bundesweit. Dazu ein Kalender mit Nerd- und Scherztagen.
 
 **→ [Kalender auswählen und abonnieren](https://skroczek.github.io/holidays/)**
 
@@ -28,8 +28,8 @@ npm ci
 npm run dev
 ```
 
-- `data/ical.yaml`: Liste der Kalender mit Region und Kategorien (`public`, `catholic`, `protestant`, `unofficial`, `augsburg`)
-- `scripts/holidays_print.py`: inoffizielle Feiertage und Erzeugung der `.ics`-Dateien
+- `data/ical.yaml`: Liste der Kalender mit Region und Kategorien (`public`, `catholic`, `protestant`, `unofficial`, `augsburg`, `fun`)
+- `scripts/holidays_print.py`: inoffizielle Feiertage, Scherztage und Erzeugung der `.ics`-Dateien
 - `src/`, `index.html`: Webseite
 
 Veröffentlichte Dateinamen in `data/ical.yaml` bitte nicht ändern, sonst brechen bestehende Abos.

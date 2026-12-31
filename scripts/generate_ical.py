@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from datetime import date
 from holidays_print import generate_calendar, PUBLIC, UNOFFICIAL, CATHOLIC  # angepasst für Direktnutzung
-from holidays_print import AUGSBURG, PROTESTANT, GermanyWithAugsburg
+from holidays_print import AUGSBURG, FUN, PROTESTANT, GermanyWithAugsburg
 
 CONFIG_FILE = Path("data/ical.yaml")
 OUTPUT_DIR = Path("public/ical")
@@ -28,6 +28,7 @@ CATEGORY_MAP = {
     "catholic": CATHOLIC,
     "augsburg": AUGSBURG,
     "protestant": PROTESTANT,
+    "fun": FUN,
 }
 
 REGION_NAMES = {code: name for name, code in GermanyWithAugsburg.subdivisions_aliases.items()}

@@ -11,6 +11,12 @@ calendars:
     region: DE
     categories: ["unofficial", "protestant"]
 
+  - file: de-fun.ics
+    title: Nerd- und Scherztage
+    description: Enthält Nerd- und Scherztage wie Pi-Tag, Star-Wars-Tag, Handtuchtag oder Jogginghosentag.
+    region: DE
+    categories: ["fun"]
+
   - file: de-bw-public.ics
     title: Gesetzliche Feiertage – Baden-Württemberg
     description: Enthält offizielle gesetzliche Feiertage für Baden-Württemberg.
