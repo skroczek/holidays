@@ -87,9 +87,7 @@ class GermanyWithAugsburg(Germany):
                 (5, 4, tr("Star-Wars-Tag")),
                 (5, 5, tr("Revenge of the Fifth")),
                 (5, 25, tr("Handtuchtag")),
-                (6, 28, tr("Tau-Tag")),
                 (7, 17, tr("Welt-Emoji-Tag")),
-                (7, 22, tr("Pi-Annäherungstag")),
                 (8, 8, tr("Weltkatzentag")),
                 (9, 19, tr("Sprich-wie-ein-Pirat-Tag")),
                 (9, 22, tr("Hobbit-Tag")),
@@ -108,11 +106,6 @@ class GermanyWithAugsburg(Germany):
 
         # 256. Tag des Jahres: 13. September, in Schaltjahren 12. September
         self._add_holiday(tr("Tag des Programmierers"), date(self._year, 1, 1) + timedelta(days=255))
-
-        for month in range(1, 13):
-            day = date(self._year, month, 13)
-            if day.isoweekday() == 5:
-                self._add_holiday(tr("Freitag, der 13."), day)
 
     def _populate_subdiv_by_augsburg_holidays(self):
         if self._year >= 1650:
