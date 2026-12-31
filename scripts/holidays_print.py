@@ -1,21 +1,31 @@
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import argparse
 from gettext import gettext as tr
 from holidays.constants import CATHOLIC, PUBLIC, UNOFFICIAL
 from icalendar import Calendar, Event
 import uuid
-from datetime import datetime
 from holidays.countries.germany import Germany
+from pathlib import Path
 from typing import Optional
 
 AUGSBURG = "augsburg"
+PROTESTANT = "protestant"
+
+# Namespace for stable event UIDs. Never change it: calendar apps would treat every event as new.
+UID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/skroczek/holidays")
 
 
 class GermanyWithAugsburg(Germany):
-    supported_categories = (CATHOLIC, PUBLIC, UNOFFICIAL, AUGSBURG)
+    supported_categories = (CATHOLIC, PUBLIC, UNOFFICIAL, PROTESTANT, AUGSBURG)
 
-    def _populate_subdiv_by_unofficial_holidays(self):
+    def _add_unless_public(self, name: str, day: date) -> None:
+        """Add a holiday unless it is already a public holiday in this state."""
+        public_holidays = Germany(years=self._year, subdiv=self.subdiv, language="de")
+        if name not in public_holidays.get_list(day):
+            self._add_holiday(name, day)
+
+    def _populate_unofficial_holidays(self):
         self._add_holiday_feb_14(tr("Valentinstag"))
         self._add_holiday_oct_31(tr("Halloween"))
         self._add_holiday_dec_6(tr("Nikolaus"))
@@ -28,12 +38,37 @@ class GermanyWithAugsburg(Germany):
         self._add_holiday_2nd_sun_of_may(tr("Muttertag"))
 
         # Bewegliche Feiertage auf Basis von Ostern
-        self._add_holy_thursday(tr("Gründonnerstag"))
-        self._add_easter_sunday(tr("Ostersonntag"))
-        self._add_palm_sunday(tr("Palmsonntag"))
+        easter = self._easter_sunday
+        self._add_holiday(tr("Weiberfastnacht"), easter - timedelta(days=52))
         self._add_ash_monday(tr("Rosenmontag"))
         self._add_carnival_tuesday(tr("Faschingsdienstag"))
         self._add_ash_wednesday(tr("Aschermittwoch"))
+        self._add_palm_sunday(tr("Palmsonntag"))
+        self._add_holy_thursday(tr("Gründonnerstag"))
+        self._add_holiday(tr("Karsamstag"), easter - timedelta(days=1))
+        # In Brandenburg gesetzliche Feiertage
+        self._add_unless_public(tr("Ostersonntag"), easter)
+        self._add_unless_public(tr("Pfingstsonntag"), easter + timedelta(days=49))
+
+        # Bewegliche Feiertage auf Basis des vierten Advents (letzter Sonntag vor dem 25. Dezember)
+        christmas = date(self._year, 12, 25)
+        fourth_advent = christmas - timedelta(days=christmas.isoweekday())
+        for number, name in enumerate(
+                (tr("Erster Advent"), tr("Zweiter Advent"), tr("Dritter Advent"), tr("Vierter Advent"))
+        ):
+            self._add_holiday(name, fourth_advent - timedelta(weeks=3 - number))
+        self._add_holiday(tr("Totensonntag"), fourth_advent - timedelta(weeks=4))
+        self._add_holiday(tr("Volkstrauertag"), fourth_advent - timedelta(weeks=5))
+
+    def _populate_protestant_holidays(self):
+        """Protestant holidays, where they are not public holidays anyway."""
+        self._add_unless_public(tr("Reformationstag"), date(self._year, 10, 31))
+
+        # Buß- und Bettag: Mittwoch vor dem 23. November
+        nov_22 = date(self._year, 11, 22)
+        self._add_unless_public(
+            tr("Buß- und Bettag"), nov_22 - timedelta(days=(nov_22.isoweekday() - 3) % 7)
+        )
 
     def _populate_subdiv_by_augsburg_holidays(self):
         if self._year >= 1650:
@@ -64,7 +99,7 @@ def generate_calendar(
     for year in range(start_year, end_year + 1):
         state_holidays = GermanyWithAugsburg(
             years=year,
-            subdiv=state.split("_", 1)[0],
+            subdiv=None if state == "DE" else state.split("_", 1)[0],
             categories=categories,
             language="de",
         )
@@ -76,32 +111,34 @@ def generate_calendar(
                     holidays_by_date[month_day] = []
                 holidays_by_date[month_day].append(day)
 
-    for (month, day, name), dates in holidays_by_date.items():
-        if len(dates) == (end_year - start_year + 1):  # All years have this holiday
-            event = Event()
-            event.add('dtstamp', datetime(1976, 4, 1).date())
-            event.add('uid', f"{uuid.uuid4()}")
-            event.add('summary', name)
-            event['SUMMARY'].params['LANGUAGE'] = 'de'
-            event.add('transp', 'TRANSPARENT')
-            event.add('categories', 'Feiertag')
-            event.add('X-APPLE-UNIVERSAL-ID', str(uuid.uuid4()))
-            event.add('rrule', {'freq': 'YEARLY', 'count': end_year - start_year + 1})
-            event.add('dtstart', dates[0])  # Use the first date for start
-            calendar.add_component(event)
+    # The file name keeps UIDs distinct when several calendars are subscribed at once.
+    calendar_id = Path(output_file).stem
+    dtstamp = datetime.now(timezone.utc)
+
+    def add_event(name: str, start: date, uid_key: str, yearly_count: Optional[int] = None) -> None:
+        uid = str(uuid.uuid5(UID_NAMESPACE, f"{calendar_id}/{name}/{uid_key}"))
+        event = Event()
+        event.add('dtstamp', dtstamp)
+        event.add('uid', uid)
+        event.add('dtstart', start)
+        event.add('class', 'PUBLIC')
+        event.add('summary', name)
+        event['SUMMARY'].params['LANGUAGE'] = 'de'
+        event.add('transp', 'TRANSPARENT')
+        event.add('categories', 'Feiertag')
+        event.add('X-APPLE-UNIVERSAL-ID', uid)
+        if yearly_count:
+            event.add('rrule', {'freq': 'YEARLY', 'count': yearly_count})
+        calendar.add_component(event)
+
+    year_count = end_year - start_year + 1
+    for (_, _, name), dates in holidays_by_date.items():
+        if len(dates) == year_count:  # All years have this holiday
+            # The start year moves with every release, so it must not be part of the UID.
+            add_event(name, dates[0], "yearly", year_count)
         else:  # Individual events for movable holidays or missing years
-            for date in dates:
-                event = Event()
-                event.add('dtstamp', datetime(1976, 4, 1).date())
-                event.add('uid', f"{uuid.uuid4()}")
-                event.add('dtstart', date)
-                event.add('class', 'PUBLIC')
-                event.add('summary', name)
-                event['SUMMARY'].params['LANGUAGE'] = 'de'
-                event.add('transp', 'TRANSPARENT')
-                event.add('categories', 'Feiertag')
-                event.add('X-APPLE-UNIVERSAL-ID', str(uuid.uuid4()))
-                calendar.add_component(event)
+            for day in dates:
+                add_event(name, day, day.isoformat())
 
     with open(output_file, "wb") as f:
         f.write(calendar.to_ical())
@@ -113,7 +150,7 @@ def generate_calendar(
             "start_year": start_year,
             "end_year": end_year,
             "categories": [str(cat) for cat in categories],
-            "generated_at": datetime.utcnow().isoformat() + "Z",
+            "generated_at": dtstamp.isoformat(),
             "holidays": sorted(set(name for (_, _, name) in holidays_by_date.keys()))
         }
         with open(metadata_file, "w", encoding="utf-8") as meta_out:

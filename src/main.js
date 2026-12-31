@@ -32,7 +32,7 @@ function createCalendarCard(calendar) {
         <div class="holiday-tags flex flex-wrap gap-2 text-sm mt-3"></div>
       </div>
       <div class="text-xs text-gray-400 dark:text-gray-500 pt-3 border-t border-gray-100 dark:border-gray-700 flex flex-wrap gap-4">
-        <p><span class="opacity-70">Region:</span> ${calendar.region}</p>
+        <p><span class="opacity-70">Region:</span> ${calendar.region_name}</p>
         <p><span class="opacity-70">Zeitraum:</span> ${calendar.start_year} – ${calendar.end_year}</p>
         <p><span class="opacity-70">Kategorien:</span> ${calendar.categories.join(', ')}</p>
         <p><span class="opacity-70">Generiert am:</span> <time title="${new Date(calendar.generated_at).toLocaleString('de-DE')}">${new Date(calendar.generated_at).toLocaleDateString('de-DE')}</time></p>
@@ -61,6 +61,23 @@ function createCalendarCard(calendar) {
 }
 
 // Render all calendars
-data.forEach(calendar => {
-    container.appendChild(createCalendarCard(calendar));
+const cards = data.map(calendar => {
+    const card = createCalendarCard(calendar);
+    container.appendChild(card);
+    return {card, region: calendar.region};
 });
+
+// Filter by region
+const regionFilter = document.getElementById('region-filter');
+new Map(data.map(calendar => [calendar.region, calendar.region_name])).forEach((name, region) => {
+    regionFilter.add(new Option(name, region));
+});
+
+function applyRegionFilter() {
+    cards.forEach(({card, region}) => {
+        card.hidden = regionFilter.value !== '' && region !== regionFilter.value;
+    });
+}
+
+regionFilter.addEventListener('change', applyRegionFilter);
+applyRegionFilter(); // Browsers may restore the selection on reload

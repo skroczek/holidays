@@ -1,14 +1,32 @@
 calendars:
+  - file: de-public.ics
+    title: Gesetzliche Feiertage – bundesweit
+    description: Enthält die gesetzlichen Feiertage, die in allen Bundesländern gelten.
+    region: DE
+    categories: ["public"]
+
+  - file: de-unofficial.ics
+    title: Inoffizielle Feiertage – bundesweit
+    description: Enthält Feiertage und Gedenktage, die nicht bundesweit gesetzlich sind.
+    region: DE
+    categories: ["unofficial", "protestant"]
+
+  - file: de-bw-public.ics
+    title: Gesetzliche Feiertage – Baden-Württemberg
+    description: Enthält offizielle gesetzliche Feiertage für Baden-Württemberg.
+    region: BW
+    categories: ["public"]
+
+  - file: de-bw-unofficial.ics
+    title: Inoffizielle Feiertage – Baden-Württemberg
+    description: Enthält ausschließlich inoffizielle Feiertage für Baden-Württemberg.
+    region: BW
+    categories: ["unofficial", "protestant"]
+
   - file: de-by-public.ics
     title: Gesetzliche Feiertage – Bayern
     description: Enthält offizielle gesetzliche Feiertage für Bayern.
     region: BY
-    categories: ["public"]
-
-  - file: de-be-public.ics
-    title: Gesetzliche Feiertage – Berlin
-    description: Enthält offizielle gesetzliche Feiertage für Berlin.
-    region: BE
     categories: ["public"]
 
   - file: de-by-unofficial.ics
@@ -19,9 +37,15 @@ calendars:
 
   - file: de-by-unofficial-ev.ics
     title: Inoffizielle Feiertage – Bayern (ev)
-    description: Enthält ausschließlich inoffizielle Feiertage für Bayern in evangelischen Gemeinden.
+    description: Enthält ausschließlich inoffizielle Feiertage für Bayern, einschließlich Reformationstag und Buß- und Bettag.
     region: BY
-    categories: ["unofficial", "catholic"]
+    categories: ["unofficial", "protestant"]
+
+  - file: de-by-unofficial-all.ics
+    title: Inoffizielle Feiertage – Bayern (alle)
+    description: Enthält alle inoffiziellen Feiertage für Bayern, einschließlich Mariä Himmelfahrt, Reformationstag, Buß- und Bettag und Augsburger Friedensfest.
+    region: BY
+    categories: ["unofficial", "protestant", "catholic", "augsburg"]
 
   - file: de-by-catholic.ics
     title: Katholische Feiertage – Bayern
@@ -34,3 +58,183 @@ calendars:
     description: Enthält gesetzliche Feiertage sowie zusätzliche katholische Feiertage wie Mariä Himmelfahrt, sowie das Augsburger Friedensfest.
     region: BY
     categories: ["public", "catholic", "augsburg"]
+
+  - file: de-be-public.ics
+    title: Gesetzliche Feiertage – Berlin
+    description: Enthält offizielle gesetzliche Feiertage für Berlin.
+    region: BE
+    categories: ["public"]
+
+  - file: de-be-unofficial.ics
+    title: Inoffizielle Feiertage – Berlin
+    description: Enthält ausschließlich inoffizielle Feiertage für Berlin.
+    region: BE
+    categories: ["unofficial", "protestant"]
+
+  - file: de-bb-public.ics
+    title: Gesetzliche Feiertage – Brandenburg
+    description: Enthält offizielle gesetzliche Feiertage für Brandenburg.
+    region: BB
+    categories: ["public"]
+
+  - file: de-bb-unofficial.ics
+    title: Inoffizielle Feiertage – Brandenburg
+    description: Enthält ausschließlich inoffizielle Feiertage für Brandenburg.
+    region: BB
+    categories: ["unofficial", "protestant"]
+
+  - file: de-hb-public.ics
+    title: Gesetzliche Feiertage – Bremen
+    description: Enthält offizielle gesetzliche Feiertage für Bremen.
+    region: HB
+    categories: ["public"]
+
+  - file: de-hb-unofficial.ics
+    title: Inoffizielle Feiertage – Bremen
+    description: Enthält ausschließlich inoffizielle Feiertage für Bremen.
+    region: HB
+    categories: ["unofficial", "protestant"]
+
+  - file: de-hh-public.ics
+    title: Gesetzliche Feiertage – Hamburg
+    description: Enthält offizielle gesetzliche Feiertage für Hamburg.
+    region: HH
+    categories: ["public"]
+
+  - file: de-hh-unofficial.ics
+    title: Inoffizielle Feiertage – Hamburg
+    description: Enthält ausschließlich inoffizielle Feiertage für Hamburg.
+    region: HH
+    categories: ["unofficial", "protestant"]
+
+  - file: de-he-public.ics
+    title: Gesetzliche Feiertage – Hessen
+    description: Enthält offizielle gesetzliche Feiertage für Hessen.
+    region: HE
+    categories: ["public"]
+
+  - file: de-he-unofficial.ics
+    title: Inoffizielle Feiertage – Hessen
+    description: Enthält ausschließlich inoffizielle Feiertage für Hessen.
+    region: HE
+    categories: ["unofficial", "protestant"]
+
+  - file: de-mv-public.ics
+    title: Gesetzliche Feiertage – Mecklenburg-Vorpommern
+    description: Enthält offizielle gesetzliche Feiertage für Mecklenburg-Vorpommern.
+    region: MV
+    categories: ["public"]
+
+  - file: de-mv-unofficial.ics
+    title: Inoffizielle Feiertage – Mecklenburg-Vorpommern
+    description: Enthält ausschließlich inoffizielle Feiertage für Mecklenburg-Vorpommern.
+    region: MV
+    categories: ["unofficial", "protestant"]
+
+  - file: de-ni-public.ics
+    title: Gesetzliche Feiertage – Niedersachsen
+    description: Enthält offizielle gesetzliche Feiertage für Niedersachsen.
+    region: NI
+    categories: ["public"]
+
+  - file: de-ni-unofficial.ics
+    title: Inoffizielle Feiertage – Niedersachsen
+    description: Enthält ausschließlich inoffizielle Feiertage für Niedersachsen.
+    region: NI
+    categories: ["unofficial", "protestant"]
+
+  - file: de-nw-public.ics
+    title: Gesetzliche Feiertage – Nordrhein-Westfalen
+    description: Enthält offizielle gesetzliche Feiertage für Nordrhein-Westfalen.
+    region: NW
+    categories: ["public"]
+
+  - file: de-nw-unofficial.ics
+    title: Inoffizielle Feiertage – Nordrhein-Westfalen
+    description: Enthält ausschließlich inoffizielle Feiertage für Nordrhein-Westfalen.
+    region: NW
+    categories: ["unofficial", "protestant"]
+
+  - file: de-rp-public.ics
+    title: Gesetzliche Feiertage – Rheinland-Pfalz
+    description: Enthält offizielle gesetzliche Feiertage für Rheinland-Pfalz.
+    region: RP
+    categories: ["public"]
+
+  - file: de-rp-unofficial.ics
+    title: Inoffizielle Feiertage – Rheinland-Pfalz
+    description: Enthält ausschließlich inoffizielle Feiertage für Rheinland-Pfalz.
+    region: RP
+    categories: ["unofficial", "protestant"]
+
+  - file: de-sl-public.ics
+    title: Gesetzliche Feiertage – Saarland
+    description: Enthält offizielle gesetzliche Feiertage für Saarland.
+    region: SL
+    categories: ["public"]
+
+  - file: de-sl-unofficial.ics
+    title: Inoffizielle Feiertage – Saarland
+    description: Enthält ausschließlich inoffizielle Feiertage für Saarland.
+    region: SL
+    categories: ["unofficial", "protestant"]
+
+  - file: de-sn-public.ics
+    title: Gesetzliche Feiertage – Sachsen
+    description: Enthält offizielle gesetzliche Feiertage für Sachsen.
+    region: SN
+    categories: ["public"]
+
+  - file: de-sn-catholic.ics
+    title: Katholische Feiertage – Sachsen
+    description: Enthält gesetzliche Feiertage sowie Fronleichnam, relevant für bestimmte katholisch geprägte Gemeinden in Sachsen.
+    region: SN
+    categories: ["public", "catholic"]
+
+  - file: de-sn-unofficial.ics
+    title: Inoffizielle Feiertage – Sachsen
+    description: Enthält ausschließlich inoffizielle Feiertage für Sachsen.
+    region: SN
+    categories: ["unofficial", "protestant"]
+
+  - file: de-st-public.ics
+    title: Gesetzliche Feiertage – Sachsen-Anhalt
+    description: Enthält offizielle gesetzliche Feiertage für Sachsen-Anhalt.
+    region: ST
+    categories: ["public"]
+
+  - file: de-st-unofficial.ics
+    title: Inoffizielle Feiertage – Sachsen-Anhalt
+    description: Enthält ausschließlich inoffizielle Feiertage für Sachsen-Anhalt.
+    region: ST
+    categories: ["unofficial", "protestant"]
+
+  - file: de-sh-public.ics
+    title: Gesetzliche Feiertage – Schleswig-Holstein
+    description: Enthält offizielle gesetzliche Feiertage für Schleswig-Holstein.
+    region: SH
+    categories: ["public"]
+
+  - file: de-sh-unofficial.ics
+    title: Inoffizielle Feiertage – Schleswig-Holstein
+    description: Enthält ausschließlich inoffizielle Feiertage für Schleswig-Holstein.
+    region: SH
+    categories: ["unofficial", "protestant"]
+
+  - file: de-th-public.ics
+    title: Gesetzliche Feiertage – Thüringen
+    description: Enthält offizielle gesetzliche Feiertage für Thüringen.
+    region: TH
+    categories: ["public"]
+
+  - file: de-th-catholic.ics
+    title: Katholische Feiertage – Thüringen
+    description: Enthält gesetzliche Feiertage sowie Fronleichnam, relevant für bestimmte katholisch geprägte Gemeinden in Thüringen.
+    region: TH
+    categories: ["public", "catholic"]
+
+  - file: de-th-unofficial.ics
+    title: Inoffizielle Feiertage – Thüringen
+    description: Enthält ausschließlich inoffizielle Feiertage für Thüringen.
+    region: TH
+    categories: ["unofficial", "protestant"]
