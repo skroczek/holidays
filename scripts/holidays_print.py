@@ -92,7 +92,6 @@ class GermanyWithAugsburg(Germany):
                 (9, 19, tr("Sprich-wie-ein-Pirat-Tag")),
                 (9, 22, tr("Hobbit-Tag")),
                 (10, 21, tr("Zurück-in-die-Zukunft-Tag")),
-                (10, 23, tr("Tag des Mols")),
                 (10, 31, tr("Entwicklerweihnachten (OCT 31 = DEC 25)")),
                 (11, 19, tr("Welttoilettentag")),
                 (11, 23, tr("Fibonacci-Tag")),
