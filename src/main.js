@@ -6,6 +6,11 @@ function buildCalendarUrl(filename) {
   return url.href;
 }
 
+// webcal:// makes the operating system open the link in the default calendar app
+function buildSubscribeUrl(filename) {
+  return buildCalendarUrl(filename).replace(/^https?:/, 'webcal:');
+}
+
 const container = document.getElementById('calendar-list');
 
 function createHolidayTag(name) {
@@ -26,6 +31,7 @@ function createCalendarCard(calendar) {
           <input class="flex-1 px-3 py-2 rounded-md font-mono text-sm bg-transparent text-gray-800 dark:text-gray-100 focus:outline-none" readonly id="input-${calendar.file.replace('.ics', '')}" value="${buildCalendarUrl(calendar.file)}">
           <button class="copy-btn px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white rounded-md text-sm shadow-md transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500">Copy</button>
         </div>
+        <a href="${buildSubscribeUrl(calendar.file)}" aria-label="${calendar.title} abonnieren" class="not-prose inline-block px-4 py-2 border border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 rounded-md text-sm no-underline transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500">In Kalender-App abonnieren</a>
         <div class="copy-feedback hidden text-green-600 dark:text-green-400 text-sm">✓ In die Zwischenablage kopiert</div>
       </div>
       <div>

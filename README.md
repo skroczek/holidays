@@ -6,7 +6,7 @@ Deutsche Feiertage als iCalendar-Abos (`.ics`): gesetzliche, katholische und ino
 
 ## Abonnieren
 
-Auf der Webseite den Link des gewünschten Kalenders kopieren und in der Kalender-App als **Abo** hinzufügen. Wer die Datei stattdessen importiert, bekommt spätere Änderungen nicht mit.
+Auf der Webseite beim gewünschten Kalender auf „In Kalender-App abonnieren“ klicken. Falls das nicht klappt (z. B. bei Google Kalender im Browser), den Link kopieren und in der App als **Abo** per URL hinzufügen. Wer die Datei stattdessen importiert, bekommt spätere Änderungen nicht mit.
 
 ## Hinweise
 
